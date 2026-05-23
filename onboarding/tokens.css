@@ -1,0 +1,194 @@
+/* ─────────────────────────────────────────────────────────────
+   B33HIVE — Colors & Type tokens
+   Mirror of the production tokens used across the marketing site.
+   See css/style.css for the canonical source.
+   ───────────────────────────────────────────────────────────── */
+
+/* Brand display face — Anonymous Pro, the typeface set in the
+   wordmark logo. Loaded locally from /fonts. Used everywhere the
+   production CSS calls for --font-display. */
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('fonts/AnonymousPro-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('fonts/AnonymousPro-Italic.ttf') format('truetype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('fonts/AnonymousPro-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('fonts/AnonymousPro-BoldItalic.ttf') format('truetype');
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+
+/* Body face — DM Sans, loaded from Google Fonts. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  /* ── CORE PALETTE ─────────────────────────────────────────── */
+  --black:        #080808;   /* canvas / page background */
+  --surface:      #141414;   /* card / proof bg / sticky nav fill */
+  --surface-2:    #1A1A1A;   /* hover state for surface cards */
+  --surface-3:    #202020;   /* deeper inset */
+  --white:        #F2EFE8;   /* warm off-white — primary fg */
+  --yellow:       #D4AF37;   /* signature gold — sole accent */
+  --yellow-dim:   rgba(212,175,55,0.08); /* gold wash for CTA blocks */
+
+  /* ── BORDERS ──────────────────────────────────────────────── */
+  --border:       rgba(255,255,255,0.07); /* hairlines, grids */
+  --border-2:     rgba(255,255,255,0.13); /* ghost-button borders */
+
+  /* ── TEXT OPACITIES (on dark) ─────────────────────────────── */
+  --fg:           #F2EFE8;                       /* primary */
+  --fg-muted:     rgba(242,239,232,0.42);        /* body copy / subdued */
+  --fg-muted-2:   rgba(242,239,232,0.22);        /* footer / footnotes */
+  --fg-muted-3:   rgba(242,239,232,0.12);        /* disabled / faint */
+
+  /* ── ACCENT WASHES ────────────────────────────────────────── */
+  --gold-glow:    radial-gradient(ellipse 60% 50% at 50% 50%,
+                  rgba(212,175,55,0.06), transparent 70%);
+  --gold-edge:    linear-gradient(135deg, transparent 0%,
+                  rgba(212,175,55,0.035) 50%, transparent 100%);
+  --grid-lines:   linear-gradient(var(--border) 1px, transparent 1px),
+                  linear-gradient(90deg, var(--border) 1px, transparent 1px);
+
+  /* ── TYPOGRAPHY FAMILIES ──────────────────────────────────── */
+  --font-display: 'Anonymous Pro', ui-monospace, Menlo, Consolas, monospace;
+  --font-body:    'DM Sans', 'Inter', system-ui, sans-serif;
+  --font-mono:    'Anonymous Pro', ui-monospace, Menlo, monospace;
+
+  /* ── TYPE SCALE — DISPLAY (Anonymous Pro 700, wide monospace) ── */
+  --type-hero:        clamp(56px, 9vw, 96px);  /* hero headline */
+  --type-page-title:  clamp(48px, 7.5vw, 80px); /* page hero */
+  --type-section:     clamp(36px, 5vw, 56px);   /* section heading */
+  --type-panel:       clamp(40px, 6vw, 64px);   /* panel title */
+  --type-h3:          clamp(28px, 4vw, 44px);   /* sub-section */
+
+  /* ── TYPE SCALE — BODY / UI ───────────────────────────────── */
+  --type-body:        15px;   /* hero sub, page subtitle */
+  --type-body-sm:     14px;   /* paragraphs, descriptions */
+  --type-body-xs:     13px;   /* card descriptions */
+  --type-meta:        12px;   /* tags, dense meta */
+  --type-button:      11px;   /* button labels */
+  --type-eyebrow:     10px;   /* eyebrows, footer copy */
+
+  /* ── TRACKING ─────────────────────────────────────────────── */
+  --track-display:    0.01em; /* Anonymous Pro is already wide */
+  --track-button:     0.14em; /* uppercase buttons */
+  --track-eyebrow:    0.22em; /* uppercase eyebrows */
+  --track-nav:        0.16em; /* nav buttons */
+
+  /* ── SPACING (production uses 4px base) ───────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 100px;
+
+  /* ── BORDER RADII ─────────────────────────────────────────── */
+  --radius-0: 0;       /* DEFAULT — B33HIVE is square-cornered */
+  --radius-pill: 999px;
+
+  /* ── MOTION ───────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.3s;
+  --dur-slow: 0.35s;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SEMANTIC ELEMENT STYLES — drop in <link> + use raw HTML tags
+   ───────────────────────────────────────────────────────────── */
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--type-hero);
+  letter-spacing: var(--track-display);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--type-section);
+  letter-spacing: var(--track-display);
+  line-height: 1.0;
+  text-transform: uppercase;
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--type-h3);
+  letter-spacing: var(--track-display);
+  line-height: 1.0;
+  text-transform: uppercase;
+}
+
+/* Gold inline accent — used inside headlines: "Attention Is <em>The New Economy.</em>" */
+h1 em, h2 em, h3 em, .display em {
+  color: var(--yellow);
+  font-style: normal;
+  display: block;
+}
+
+p, .body {
+  font-size: var(--type-body-sm);
+  font-weight: 300;
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+.eyebrow {
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--yellow);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.label {
+  font-size: var(--type-button);
+  font-weight: 500;
+  letter-spacing: var(--track-button);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+}
